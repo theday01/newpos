@@ -186,10 +186,10 @@ BEGIN
     'purchases','purchase_items','customer_payments','supplier_payments',
     'expenses','settings'
   ] LOOP
-    EXECUTE format('CREATE POLICY "%I_app_read" ON %I FOR SELECT TO anon, authenticated USING (true)', t, t);
-    EXECUTE format('CREATE POLICY "%I_app_insert" ON %I FOR INSERT TO anon, authenticated WITH CHECK (true)', t, t);
-    EXECUTE format('CREATE POLICY "%I_app_update" ON %I FOR UPDATE TO anon, authenticated USING (true) WITH CHECK (true)', t, t);
-    EXECUTE format('CREATE POLICY "%I_app_delete" ON %I FOR DELETE TO anon, authenticated USING (true)', t, t);
+    EXECUTE format('CREATE POLICY %I ON %I FOR SELECT TO anon, authenticated USING (true)', t || '_app_read', t);
+    EXECUTE format('CREATE POLICY %I ON %I FOR INSERT TO anon, authenticated WITH CHECK (true)', t || '_app_insert', t);
+    EXECUTE format('CREATE POLICY %I ON %I FOR UPDATE TO anon, authenticated USING (true) WITH CHECK (true)', t || '_app_update', t);
+    EXECUTE format('CREATE POLICY %I ON %I FOR DELETE TO anon, authenticated USING (true)', t || '_app_delete', t);
   END LOOP;
 END $$;
 
