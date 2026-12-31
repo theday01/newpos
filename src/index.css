@@ -1,0 +1,212 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
+}
+
+input[type='number']::-webkit-outer-spin-button,
+input[type='number']::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+input[type='number'] {
+  -moz-appearance: textfield;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #f1f5f9;
+}
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 4px;
+}
+
+/* ---------------------------------------------------------------- */
+/* Receipt — professional thermal / paper layout                     */
+/* ---------------------------------------------------------------- */
+#print-root {
+  display: none;
+}
+
+.receipt-sheet {
+  background: #ffffff;
+  color: #111827;
+  padding: 4mm 3mm;
+  font-size: 11px;
+  line-height: 1.45;
+  font-variant-numeric: tabular-nums;
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.12);
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+.receipt-header {
+  text-align: center;
+}
+.receipt-logo {
+  max-height: 14mm;
+  max-width: 70%;
+  object-fit: contain;
+  margin: 0 auto 2mm;
+  display: block;
+}
+.receipt-shop {
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: -0.2px;
+}
+.receipt-sub {
+  font-size: 10px;
+  color: #4b5563;
+  margin-top: 0.5mm;
+  word-break: break-word;
+}
+
+.receipt-rule {
+  border-top: 1px dashed #9ca3af;
+  margin: 2.5mm 0;
+}
+.receipt-rule.double {
+  border-top: 3px double #111827;
+}
+
+.receipt-title {
+  text-align: center;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  margin: 2mm 0;
+}
+
+.receipt-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 1mm 0;
+}
+.receipt-row strong {
+  font-weight: 700;
+  font-size: 11.5px;
+}
+
+.receipt-items-head {
+  display: flex;
+  justify-content: space-between;
+  font-size: 10px;
+  font-weight: 700;
+  color: #4b5563;
+  padding-bottom: 1.5mm;
+  border-bottom: 1px solid #d1d5db;
+}
+.receipt-item {
+  padding: 1.5mm 0;
+  border-bottom: 1px dotted #e5e7eb;
+}
+.receipt-item-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+.receipt-item-name {
+  flex: 1;
+  min-width: 0;
+  word-break: break-word;
+  font-weight: 600;
+}
+.receipt-item-total {
+  font-weight: 700;
+  white-space: nowrap;
+  font-size: 11px;
+}
+.receipt-item-qty {
+  font-size: 9.5px;
+  color: #6b7280;
+  text-align: left;
+  margin-top: 0.5mm;
+}
+
+.receipt-grand {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 800;
+  border-top: 1px solid #111827;
+  margin-top: 2mm;
+  padding-top: 2mm;
+}
+.receipt-method {
+  color: #374151;
+  margin-top: 1.5mm;
+}
+
+.receipt-barcode {
+  margin: 3mm auto 0;
+  text-align: center;
+  color: #111827;
+  width: 68%;
+}
+.receipt-barcode svg {
+  display: block;
+  height: 26px;
+}
+.receipt-barcode span {
+  display: block;
+  font-size: 9px;
+  letter-spacing: 2px;
+  margin-top: 1mm;
+  direction: ltr;
+}
+
+.receipt-footer {
+  text-align: center;
+  font-size: 10px;
+  color: #4b5563;
+  margin-top: 3mm;
+  padding-top: 2mm;
+  border-top: 1px dashed #d1d5db;
+}
+
+/* ---------------------------------------------------------------- */
+/* Print: show ONLY the printable receipt (#print-root)              */
+/* Everything in #root (sidebar, top bar, buttons, modal) is hidden. */
+/* ---------------------------------------------------------------- */
+@media print {
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+  html,
+  body {
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #ffffff !important;
+  }
+  #root {
+    display: none !important;
+  }
+  #print-root {
+    display: block !important;
+    width: 100%;
+  }
+  #print-root .receipt-sheet {
+    box-shadow: none !important;
+    margin: 0 auto !important;
+    padding: 2mm 2mm !important;
+    border: none !important;
+    page-break-inside: avoid;
+  }
+  @page {
+    size: auto;
+    margin: 0;
+  }
+}
