@@ -6,10 +6,17 @@ interface AuthState {
   session: Session | null;
   loading: boolean;
   signIn: (email: string, password: string) => Promise<string | null>;
+  signInDemo: () => Promise<string | null>;
   signOut: () => Promise<void>;
 }
 
-const AuthContext = createContext<AuthState>({ session: null, loading: true, signIn: async () => null, signOut: async () => {} });
+const AuthContext = createContext<AuthState>({
+  session: null,
+  loading: true,
+  signIn: async () => null,
+  signInDemo: async () => null,
+  signOut: async () => {},
+});
 
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [session, setSession] = useState<Session | null>(null);
@@ -44,11 +51,16 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     return error ? error.message : null;
   };
 
+  const signInDemo = async (): Promise<string | null> => {
+    const { error } = await supabase.auth.signInAnonymously();
+    return error ? error.message : null;
+  };
+
   const signOut = async () => {
     await supabase.auth.signOut();
   };
 
-  return <AuthContext.Provider value={{ session, loading, signIn, signOut }}>{children}</AuthContext.Provider>;
+  return <AuthContext.Provider value={{ session, loading, signIn, signInDemo, signOut }}>{children}</AuthContext.Provider>;
 }
 
 export function useAuth() {

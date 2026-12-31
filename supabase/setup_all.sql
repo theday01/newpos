@@ -506,6 +506,8 @@ END $$;
   appropriate for a shared single-shop POS where any signed-in staff member operates the till).
 */
 
+DROP FUNCTION IF EXISTS create_sale(jsonb, uuid, text, numeric);
+
 CREATE OR REPLACE FUNCTION create_sale(
   p_items jsonb,
   p_customer_id uuid,
