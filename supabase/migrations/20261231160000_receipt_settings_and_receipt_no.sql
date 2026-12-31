@@ -74,6 +74,8 @@ CREATE POLICY "settings_update" ON settings FOR UPDATE TO authenticated USING (t
 DROP POLICY IF EXISTS "settings_delete" ON settings;
 CREATE POLICY "settings_delete" ON settings FOR DELETE TO authenticated USING (true);
 
+DROP FUNCTION IF EXISTS create_sale(jsonb, uuid, text, numeric);
+
 CREATE OR REPLACE FUNCTION create_sale(
   p_items jsonb,
   p_customer_id uuid,
