@@ -23,7 +23,7 @@ GRANT ALL ON SCHEMA public TO postgres, service_role;
 GRANT USAGE ON SCHEMA public TO anon, authenticated;
 ALTER DEFAULT PRIVILEGES IN SCHEMA public GRANT SELECT, INSERT, UPDATE, DELETE ON TABLES TO anon, authenticated;
 ALTER DEFAULT PRIVILEGES IN SCHEMA public GRANT USAGE, SELECT ON SEQUENCES TO anon, authenticated;
-ALTER DEFAULT PRIVILEGES IN SCHEMA public GRANT EXECUTE ON FUNCTIONS TO anon, authenticated;
+ALTER DEFAULT PRIVILEGES IN SCHEMA public GRANT EXECUTE ON FUNCTIONS TO authenticated;
 
 -- =====================================================================
 -- 1. TABLES
@@ -349,6 +349,9 @@ END;
 $$;
 
 REVOKE EXECUTE ON FUNCTION create_sale(jsonb, uuid, text, numeric) FROM PUBLIC, anon;
+REVOKE EXECUTE ON FUNCTION create_purchase(jsonb, uuid, numeric) FROM PUBLIC, anon;
+REVOKE EXECUTE ON FUNCTION pay_customer_debt(uuid, numeric) FROM PUBLIC, anon;
+REVOKE EXECUTE ON FUNCTION pay_supplier_debt(uuid, numeric) FROM PUBLIC, anon;
 GRANT EXECUTE ON FUNCTION create_sale(jsonb, uuid, text, numeric) TO authenticated;
 GRANT EXECUTE ON FUNCTION create_purchase(jsonb, uuid, numeric) TO authenticated;
 GRANT EXECUTE ON FUNCTION pay_customer_debt(uuid, numeric) TO authenticated;
