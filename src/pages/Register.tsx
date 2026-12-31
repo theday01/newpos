@@ -61,11 +61,18 @@ export default function Register({ onGoLogin }: { onGoLogin: () => void }) {
     setBusy(false);
     if (err) {
       clearOnboarding();
-      setError(
-        err.message.toLowerCase().includes('already registered')
-          ? 'هذا البريد مسجّل مسبقًا، سجّل الدخول أو استخدم بريدًا آخر'
-          : err.message,
-      );
+      const msg = err.message.toLowerCase();
+      if (msg.includes('already registered')) {
+        setError('هذا البريد مسجّل مسبقًا، سجّل الدخول أو استخدم بريدًا آخر');
+      } else if (msg.includes('email address') && msg.includes('is invalid')) {
+        setError(
+          'رفض Supabase هذا البريد (قاعدة التحقق الموسّع: Gmail يتطلب 6 أحرف على الأقل قبل @، مثل hamza01@gmail.com). أو عطّل «Extended Email Validation» من إعدادات البريد في Supabase.',
+        );
+      } else if (msg.includes('rate limit') || msg.includes('too many requests') || msg.includes('429')) {
+        setError('تم تجاوز حد إرسال رسائل التأكيد مؤقتًا، انتظر قليلًا ثم أعد المحاولة');
+      } else {
+        setError(err.message);
+      }
       return;
     }
 
