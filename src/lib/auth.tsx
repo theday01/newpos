@@ -16,14 +16,27 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    supabase.auth.getSession().then(({ data }) => {
-      setSession(data.session);
-      setLoading(false);
+    let active = true;
+    // Guard against a stale auth lock in localStorage that can make getSession hang forever.
+    const timeout = new Promise<null>((resolve) => setTimeout(() => resolve(null), 3000));
+    Promise.race([
+      supabase.auth.getSession().then(({ data }) => data.session).catch(() => null),
+      timeout,
+    ]).then((s) => {
+      if (active) {
+        setSession(s);
+        setLoading(false);
+      }
     });
     const { data: sub } = supabase.auth.onAuthStateChange((_event, s) => {
+      if (!active) return;
       setSession(s);
+      setLoading(false);
     });
-    return sub.subscription.unsubscribe;
+    return () => {
+      active = false;
+      sub.subscription.unsubscribe();
+    };
   }, []);
 
   const signIn = async (email: string, password: string): Promise<string | null> => {
