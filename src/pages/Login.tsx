@@ -1,10 +1,10 @@
 import { useState } from 'react';
-import { LogIn, UserPlus, Mail, Lock, FlaskConical } from 'lucide-react';
+import { LogIn, UserPlus, Mail, Lock } from 'lucide-react';
 import { useAuth } from '@/lib/auth';
 import { Button, Input, Field, ErrorBanner } from '@/components/ui';
 
 export default function Login({ onGoRegister }: { onGoRegister: () => void }) {
-  const { signIn, signInDemo } = useAuth();
+  const { signIn } = useAuth();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
@@ -68,27 +68,6 @@ export default function Login({ onGoRegister }: { onGoRegister: () => void }) {
               <LogIn size={16} />
               {busy ? 'جارٍ المعالجة…' : 'دخول'}
             </Button>
-
-            <button
-              type="button"
-              disabled={busy}
-              onClick={async () => {
-                setError('');
-                setBusy(true);
-                const err = await signInDemo();
-                setBusy(false);
-                if (err) {
-                  setError(
-                    err.toLowerCase().includes('anonymous')
-                      ? 'الدخول التجريبي غير مفعّل: افتح Supabase ← Authentication ← Providers ← Anonymous وفعّله، أو سجّل بحساب بريد إلكتروني'
-                      : err,
-                  );
-                }
-              }}
-              className="w-full py-2.5 rounded-lg border border-slate-200 text-sm font-medium text-slate-700 hover:bg-slate-50 flex items-center justify-center gap-2 disabled:opacity-50"
-            >
-              <FlaskConical size={15} /> دخول تجريبي فوري (بدون بريد)
-            </button>
 
             <div className="border-t border-slate-100 pt-4 text-center">
               <p className="text-xs text-slate-500 mb-2">ليس لديك حساب بعد؟</p>
